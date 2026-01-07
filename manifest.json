@@ -1,0 +1,23 @@
+{
+  "name": "LeetCode Real-time submission Collector",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["scripting", "storage"],
+  "host_permissions": ["https://leetcode.com/*", "http://localhost:4000/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://leetcode.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["inject.js"],
+      "matches": ["https://leetcode.com/*"]
+    }
+  ]
+}
